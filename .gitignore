@@ -1,0 +1,23 @@
+# secrets
+install/.env
+.env
+.env.local
+
+# runtime data (สร้างขึ้นตอน docker compose up)
+install/storage/db/
+install/storage/glpi/*
+!install/storage/glpi/.gitkeep
+
+# backups
+*.sql.gz
+*.tar.gz
+glpi_backups/
+
+# os / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# claude
+.claude/settings.local.json
