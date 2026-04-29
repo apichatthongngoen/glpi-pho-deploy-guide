@@ -277,15 +277,9 @@ docker compose exec glpi rm /var/www/glpi/install/install.php
 
 | # | หัวข้อ | ไฟล์ | สรุป |
 |---|---|---|---|
-| 7.1 | โครงสร้าง Entity (หน่วยงาน) | [docs/usage/01-entity.md](docs/usage/01-entity.md) | แบ่งขอบเขตการมองเห็นข้อมูลตามหน่วยงาน |
-| 7.2 | User & Group | [docs/usage/02-user-group.md](docs/usage/02-user-group.md) | สร้างผู้ใช้ / กลุ่ม / profile / LDAP sync |
-| 7.3 | Asset Management | [docs/usage/03-asset.md](docs/usage/03-asset.md) | ทะเบียน IT, CSV import, รวม overview ของ GLPI Agent |
-| 7.4 | Ticket / Helpdesk | [docs/usage/04-ticket.md](docs/usage/04-ticket.md) | workflow รับแจ้ง, SLA, template, mass action |
-| 7.5 | Notification | [docs/usage/05-notification.md](docs/usage/05-notification.md) | SMTP, template ภาษาไทย, cron |
-| 7.6 | GLPI Agent (เครื่องลูก) | [docs/usage/06-glpi-agent.md](docs/usage/06-glpi-agent.md) | ติดตั้ง full ฟังก์ชัน Win/Linux/macOS + NetDiscovery/Deploy/Collect/ESX/WoL |
+| 7.1 | Ticket / Helpdesk | [docs/usage/04-ticket.md](docs/usage/04-ticket.md) | workflow รับแจ้ง, SLA, template, mass action |
+| 7.2 | GLPI Agent (เครื่องลูก) | [docs/usage/06-glpi-agent.md](docs/usage/06-glpi-agent.md) | ติดตั้ง full ฟังก์ชัน Win/Linux/macOS + NetDiscovery/Deploy/Collect/ESX/WoL |
 
-**ลำดับที่แนะนำให้สอน**: 7.1 → 7.2 → 7.3 → 7.4 → 7.5 → 7.6
-(7.6 เป็นบทขั้นสูง — เรียนหลังจากเข้าใจ asset/entity แล้ว เพราะ agent ส่งข้อมูลเข้ามาที่ entity ตาม tag)
 
 ---
 
@@ -433,21 +427,3 @@ docker compose exec glpi php -r "new PDO('mysql:host=db;dbname=glpi','glpi','<pw
 - Docker image: <https://hub.docker.com/r/glpi/glpi>
 - Source: <https://github.com/glpi-project/glpi>
 - Marketplace plugin: <https://plugins.glpi-project.org/>
-
-### 11.4 Checklist สำหรับวันสอน
-
-ก่อนวันสอน:
-- [ ] เตรียม VM ทดสอบให้ผู้เรียน (1 VM ต่อทีม)
-- [ ] เตรียมไฟล์ใน `install/` ใส่ USB / cloud drive
-- [ ] ตรวจ network — port 7764 เปิดได้
-- [ ] (ถ้าทำได้) ติดตั้ง Docker บน VM ไว้ก่อน เพื่อประหยัดเวลา
-
-ระหว่างสอน:
-- [ ] Section 1–4 (ติดตั้ง) — เน้น hands-on
-- [ ] Section 5–6 (post-install + security) — สำคัญมาก ห้ามข้าม
-- [ ] Section 7 (ใช้งาน) — ให้ผู้เรียนสร้าง entity / user / asset / ticket จริง 1 ชุด
-- [ ] Section 8 (backup) — สาธิตการ dump + restore
-
-หลังสอน:
-- [ ] ส่งไฟล์ `install/` + README นี้ให้ผู้เรียน
-- [ ] นัดติดตามผล 2 สัปดาห์หลังติดตั้งจริง

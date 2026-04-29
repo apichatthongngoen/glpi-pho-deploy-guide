@@ -65,19 +65,7 @@
    docker compose restart glpi
    ```
 
-### 0.3 สร้าง Agent Token (optional แต่แนะนำ)
-
-ใช้ token เป็น authentication แทน basic auth:
-
-1. **Administration → Entities → Root entity → Inventory**
-2. ตั้ง:
-   - **Import volumes**: Yes
-   - **Import software**: Yes
-   - **Import monitor**: Yes (auto-link จอ)
-   - **Import printer**: Yes
-   - **Inventory tag**: เช่น `KPH`, `PHO-DEPT-IT` (ใช้ผูก agent กับ entity)
-
-### 0.4 (ถ้าต้องการ HTTPS) ตั้ง reverse proxy
+### 0.3 (ถ้าต้องการ HTTPS) ตั้ง reverse proxy
 
 แนะนำใช้ Nginx Proxy Manager / Traefik หน้า GLPI เพื่อให้ agent ส่งแบบ HTTPS — ป้องกัน inventory ถูกดักกลางทาง
 
@@ -111,11 +99,11 @@
 
 ```cmd
 msiexec /i GLPI-Agent-1.7.3-x64.msi /quiet ^
-    SERVER="http://192.168.99.20:7764/" ^
+    SERVER="http://192.168.9.20:7764/" ^
     RUNNOW=1 ^
     TAG="PHO-DEPT-IT" ^
     EXECMODE=1 ^
-    HTTPD_TRUST="192.168.99.0/24" ^
+    HTTPD_TRUST="192.168.9.0/24" ^
     ADD_FIREWALL_EXCEPTION=1
 ```
 
@@ -127,18 +115,7 @@ msiexec /i GLPI-Agent-1.7.3-x64.msi /quiet ^
 | `HTTPD_TRUST=` | IP/CIDR ที่อนุญาตให้ตอบ port 62354 (ใช้ทำ remote run จาก server) |
 | `ADD_FIREWALL_EXCEPTION=1` | เปิด port 62354 ใน Windows firewall |
 
-### 1.4 Deploy ผ่าน Group Policy (AD)
-
-1. วางไฟล์ `.msi` ใน file share ที่ทุกเครื่องอ่านได้
-2. **Group Policy Management** → New GPO
-3. **Computer Configuration → Policies → Software Settings → Software installation**
-4. New Package → ชี้ไปที่ `\\fileserver\glpi\GLPI-Agent-1.7.3-x64.msi`
-5. Advanced → tab Modifications → เพิ่ม `.mst` (transform file) ที่ปรับค่า SERVER/TAG
-6. Apply GPO กับ OU เป้าหมาย → reboot เครื่องลูก
-
-ทางเลือก: ใช้ Intune / SCCM / PSExec แทนได้
-
-### 1.5 ตำแหน่งไฟล์สำคัญบน Windows
+### 1.4 ตำแหน่งไฟล์สำคัญบน Windows
 
 | ไฟล์ | ที่ตั้ง |
 |---|---|
